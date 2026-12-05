@@ -18,19 +18,18 @@ services:
         value: base64:xGBt5N4ynrW2qRVYugocuAcs6f6Ue+GvMET0mjD/wno=
       - key: DB_CONNECTION
         value: pgsql
+      - key: DB_HOST
+        value: db.uxgigzgphxtwdjpnntle.supabase.co
       - key: DB_PORT
         value: "5432"
-      - key: PGSSLMODE
-        value: require
-      # DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD diisi manual di Render dashboard
-      - key: DB_HOST
-        sync: false
       - key: DB_DATABASE
-        sync: false
+        value: postgres
       - key: DB_USERNAME
-        sync: false
+        value: postgres
       - key: DB_PASSWORD
         sync: false
+      - key: PGSSLMODE
+        value: require
       - key: FRONTEND_URL
         value: https://frontend-livid-chi-68.vercel.app
       - key: SANCTUM_STATEFUL_DOMAINS
