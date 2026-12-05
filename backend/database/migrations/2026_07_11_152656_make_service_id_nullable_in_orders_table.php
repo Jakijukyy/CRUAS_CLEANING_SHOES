@@ -9,12 +9,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-            // Ubah service_id jadi nullable karena service_name sudah dipakai sebagai gantinya
-            $table->unsignedBigInteger('service_id')->nullable()->change();
-
-            // Ubah shoe_description jadi nullable jika ada
-            if (Schema::hasColumn('orders', 'shoe_description')) {
-                $table->text('shoe_description')->nullable()->change();
+            // Tambah service_id nullable jika belum ada
+            if (!Schema::hasColumn('orders', 'service_id')) {
+                $table->unsignedBigInteger('service_id')->nullable();
+            }
+            // Tambah shoe_description nullable jika belum ada
+            if (!Schema::hasColumn('orders', 'shoe_description')) {
+                $table->text('shoe_description')->nullable();
             }
         });
     }
@@ -22,7 +23,12 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-            $table->unsignedBigInteger('service_id')->nullable(false)->change();
+            if (Schema::hasColumn('orders', 'service_id')) {
+                $table->dropColumn('service_id');
+            }
+            if (Schema::hasColumn('orders', 'shoe_description')) {
+                $table->dropColumn('shoe_description');
+            }
         });
     }
 };

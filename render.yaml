@@ -17,11 +17,14 @@ services:
       - key: APP_KEY
         value: base64:xGBt5N4ynrW2qRVYugocuAcs6f6Ue+GvMET0mjD/wno=
       - key: DB_CONNECTION
-        value: mysql
+        value: pgsql
+      - key: DB_PORT
+        value: "5432"
+      - key: PGSSLMODE
+        value: require
+      # DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD diisi manual di Render dashboard
       - key: DB_HOST
         sync: false
-      - key: DB_PORT
-        value: "3306"
       - key: DB_DATABASE
         sync: false
       - key: DB_USERNAME
@@ -32,8 +35,6 @@ services:
         value: https://frontend-livid-chi-68.vercel.app
       - key: SANCTUM_STATEFUL_DOMAINS
         value: frontend-livid-chi-68.vercel.app
-      - key: SESSION_DOMAIN
-        value: .vercel.app
       - key: FILESYSTEM_DISK
         value: public
       - key: SESSION_DRIVER

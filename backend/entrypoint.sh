@@ -29,7 +29,7 @@ if [ -z "$APP_KEY" ]; then
 fi
 
 # --- Tunggu DB lalu migrate ---
-echo "==> Waiting for database..."
+echo "==> Running migrations..."
 MAX=20
 i=0
 until php artisan migrate --force 2>&1; do
@@ -38,8 +38,8 @@ until php artisan migrate --force 2>&1; do
         echo "==> Migration failed after ${MAX} attempts, continuing anyway."
         break
     fi
-    echo "==> DB not ready, retry $i/${MAX} in 3s..."
-    sleep 3
+    echo "==> DB not ready, retry $i/${MAX} in 4s..."
+    sleep 4
 done
 
 # --- Cache untuk performa ---
